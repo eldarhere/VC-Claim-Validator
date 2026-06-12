@@ -1,0 +1,14 @@
+{
+  "name": "vc-claim-validator",
+  "version": "1.0.0",
+  "description": "VC pitch deck analyzer powered by Claude",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "dotenv": "latest",
+    "express": "latest"
+  }
+}

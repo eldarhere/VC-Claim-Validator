@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VC Claim Validator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>VC Claim Validator</h1>
+    <p class="subtitle">Identify the claims worth verifying before the first investment meeting.</p>
+  </header>
+
+  <main>
+
+    <!-- STEP 1: Upload PDF -->
+    <section class="step" id="step-1">
+      <div class="step-label">Step 1 of 3</div>
+      <h2>Upload Pitch Deck</h2>
+      <p>Select a PDF pitch deck. The text will be extracted directly in your browser — nothing is uploaded to any server.</p>
+
+      <div class="upload-area" id="upload-area">
+        <p class="upload-icon">📄</p>
+        <p>Drag and drop a PDF here, or click to browse</p>
+        <input type="file" id="pdf-input" accept=".pdf" />
+      </div>
+
+      <p id="file-name" class="file-name hidden"></p>
+      <p id="extract-status" class="status-message hidden"></p>
+
+      <div id="text-preview-box" class="preview-box hidden">
+        <p class="preview-label">Extracted text preview (first 500 characters):</p>
+        <p id="text-preview"></p>
+      </div>
+
+      <button id="generate-btn" class="btn-primary hidden">Generate Prompt &rarr;</button>
+    </section>
+
+    <!-- STEP 2: Copy Prompt -->
+    <section class="step hidden" id="step-2">
+      <div class="step-label">Step 2 of 3</div>
+      <h2>Copy Prompt &amp; Paste into Claude</h2>
+      <p>
+        Copy the prompt below. Open
+        <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>
+        (free), paste the prompt, and copy Claude's full response.
+      </p>
+
+      <textarea id="prompt-output" readonly></textarea>
+
+      <div class="btn-row">
+        <button id="copy-btn" class="btn-primary">Copy Prompt</button>
+        <span id="copy-confirm" class="copy-confirm hidden">Copied!</span>
+      </div>
+
+      <button id="go-to-step3-btn" class="btn-secondary">I have Claude's response &rarr;</button>
+    </section>
+
+    <!-- STEP 3: Paste Response -->
+    <section class="step hidden" id="step-3">
+      <div class="step-label">Step 3 of 3</div>
+      <h2>Paste Claude's Response</h2>
+      <p>Paste the full response you received from Claude into the box below.</p>
+
+      <textarea id="response-input" placeholder="Paste Claude's response here..."></textarea>
+
+      <button id="display-btn" class="btn-primary">Display Analysis &rarr;</button>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results-section" class="hidden">
+      <div class="results-header">
+        <h2>Investment Analysis</h2>
+        <button id="start-over-btn" class="btn-secondary">Start Over</button>
+      </div>
+      <div id="results-content"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>VC Claim Validator &mdash; free, local, no data leaves your browser</p>
+  </footer>
+
+  <!-- PDF.js: extracts text from PDFs in the browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- marked.js: renders markdown text into HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VC Claim Validator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>VC Claim Validator</h1>
+    <p class="subtitle">Identify the claims worth verifying before the first investment meeting.</p>
+  </header>
+
+  <main>
+
+    <!-- STEP 1: Upload PDF -->
+    <section class="step" id="step-1">
+      <div class="step-label">Step 1 of 1</div>
+      <h2>Upload Pitch Deck</h2>
+      <p>Select a PDF pitch deck. Text is extracted in your browser, then sent to Claude for analysis.</p>
+
+      <div class="upload-area" id="upload-area">
+        <p class="upload-icon">📄</p>
+        <p>Drag and drop a PDF here, or click to browse</p>
+        <input type="file" id="pdf-input" accept=".pdf" />
+      </div>
+
+      <p id="file-name" class="file-name hidden"></p>
+      <p id="extract-status" class="status-message hidden"></p>
+
+      <div id="text-preview-box" class="preview-box hidden">
+        <p class="preview-label">Extracted text preview (first 500 characters):</p>
+        <p id="text-preview"></p>
+      </div>
+
+      <button id="analyze-btn" class="btn-primary hidden">Analyze Deck &rarr;</button>
+    </section>
+
+    <!-- LOADING -->
+    <section class="step hidden" id="loading-section">
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p class="loading-message">Analyzing with Claude...</p>
+        <p class="loading-sub">This usually takes 15–30 seconds.</p>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results-section" class="hidden">
+      <div class="results-header">
+        <h2>Investment Analysis</h2>
+        <button id="start-over-btn" class="btn-secondary">Start Over</button>
+      </div>
+      <div id="results-content"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>VC Claim Validator &mdash; powered by Claude</p>
+  </footer>
+
+  <!-- PDF.js: extracts text from PDFs in the browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- marked.js: renders markdown text into HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
